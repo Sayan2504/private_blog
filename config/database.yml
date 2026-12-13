@@ -31,17 +31,9 @@ production:
   primary: &primary_production
     <<: *default
     url: <%= ENV["DATABASE_URL"] %>
-  <% if ENV["SOLID_DB_SEPARATE"] == "true" %>
   cache:
     <<: *primary_production
-    database: private_blog_production_cache
-    migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: private_blog_production_queue
-    migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: private_blog_production_cable
-    migrations_paths: db/cable_migrate
-  <% end %>
