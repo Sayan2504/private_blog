@@ -31,9 +31,7 @@ production:
   primary: &primary_production
     <<: *default
     url: <%= ENV["DATABASE_URL"] %>
-    database: private_blog_production
-    username: private_blog
-    password: <%= ENV["PRIVATE_BLOG_DATABASE_PASSWORD"] %>
+  <% if ENV["SOLID_DB_SEPARATE"] == "true" %>
   cache:
     <<: *primary_production
     database: private_blog_production_cache
@@ -46,3 +44,4 @@ production:
     <<: *primary_production
     database: private_blog_production_cable
     migrations_paths: db/cable_migrate
+  <% end %>
